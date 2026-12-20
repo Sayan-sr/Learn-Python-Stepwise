@@ -1,0 +1,190 @@
+Q1. What is Duck Typing?
+Duck typing is a feature of Python where the type of object is less important than the methods or behavior it provides.
+
+
+Q2. Why is it called Duck Typing?
+It comes from a famous saying:
+"If it walks like a duck and quacks like a duck, then treat it as a duck."
+
+Imagine you see an animal.
+
+You don't ask:
+"What class does it belong to?"
+
+Instead you check:
+
+Does it walk like a duck?
+Does it quack like a duck?
+
+If yes...
+Treat it as a duck.
+
+Python follows the same philosophy.
+
+
+
+Important points
+Traditional Thinking (Java/C++)
+
+Suppose we have:
+Dog
+Cat
+Bird
+
+Java first asks:
+What type is this object?
+
+Python usually asks:
+Can this object perform the required action?
+
+This is Duck Typing.
+
+
+
+Example 1
+class Dog:
+    def speak(self):
+        print("Dog barks")
+
+
+class Cat:
+    def speak(self):
+        print("Cat meows")
+
+
+def make_sound(animal):
+    animal.speak()
+
+
+d = Dog()
+c = Cat()
+
+make_sound(d)
+make_sound(c)
+Output
+Dog barks
+Cat meows
+Did We Use Inheritance?
+
+No.
+
+There is no parent class.
+
+class Dog:
+class Cat:
+
+They are completely independent.
+
+Then Why Does This Work?
+
+Look carefully.
+
+The function is:
+
+def make_sound(animal):
+    animal.speak()
+
+Does it check:
+
+if isinstance(animal, Dog):
+
+❌ No.
+
+Does it check:
+
+if isinstance(animal, Cat):
+
+❌ No.
+
+It simply says:
+
+"If you have a speak() method, I'll call it."
+
+That's Duck Typing.
+
+What if We Pass Another Object?
+class Human:
+    def speak(self):
+        print("Hello!")
+
+Now:
+
+h = Human()
+
+make_sound(h)
+
+Output:
+
+Hello!
+
+Still works!
+
+Because Human also has a speak() method.
+
+What if the Object Doesn't Have speak()?
+class Car:
+    pass
+
+
+car = Car()
+
+make_sound(car)
+
+Now Python says:
+
+AttributeError:
+'Car' object has no attribute 'speak'
+
+Because the object doesn't have the required behavior.
+
+Why is this Polymorphism?
+
+Notice this function:
+
+def make_sound(animal):
+    animal.speak()
+
+It works for:
+
+Dog
+Cat
+Human
+
+without changing the function.
+
+The same function works with different kinds of objects.
+
+That is polymorphism through Duck Typing.
+
+Duck Typing vs Method Overriding
+
+This is very important.
+
+Method Overriding
+class Animal:
+    def speak(self):
+        pass
+
+
+class Dog(Animal):
+    def speak(self):
+        print("Dog")
+
+Requires:
+
+Inheritance ✅
+Duck Typing
+class Dog:
+    def speak(self):
+        print("Dog")
+
+
+class Cat:
+    def speak(self):
+        print("Cat")
+
+Requires:
+
+No inheritance ❌
+
+Only the required method.

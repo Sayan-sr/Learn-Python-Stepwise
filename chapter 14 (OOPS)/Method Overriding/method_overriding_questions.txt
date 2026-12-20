@@ -1,0 +1,259 @@
+Q1. What is Method Overriding?
+Method overriding is a feature in which a child class provide its own implementation of a method, that is already defined inside the parent class.
+
+In simple words: The child class replaces the parent's version of a method with its own version.
+
+
+Example:
+class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+        
+        
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+        
+        
+d1 = Dog()
+d1.sound()
+
+Output: Dog barks
+
+What Happened?
+The parent class has:
+def sound(self):
+    print("Animal makes a sound")
+
+
+The child class also has:
+def sound(self):
+    print("Dog barks")
+
+Since the child defines the same method name, it overrides the parent's method.
+
+So when we call:
+d1.sound()
+
+Python first looks in the Dog class.
+It finds: def sound(self):
+
+So it executes that method.
+It does not go to the parent class because the child has already provided its own implementation.
+
+
+Visual Representation
+Animal
+│
+├── sound() → "Animal makes a sound"
+│
+▼
+Dog
+│
+├── sound() → "Dog barks"   ← overrides parent's method
+
+
+
+
+Q2. What is the difference between inheritance and method overriding?
+Inheritance allows a child class to reuse the attributes and methods of a parent class. While, method overriding allows a child class to provide its own implementation of an inherited method.
+
+
+
+Q3. 
+class Vehicle:
+    def start(self):
+        print("Vehicle started")
+
+
+class Car(Vehicle):
+    def start(self):
+        print("Car started")
+
+
+c1 = Car()
+c1.start()
+
+1. What will be the output?
+2. Why doesn't Python execute the start() method from Vehicle?
+
+
+1. Output: Car started
+
+2. The child class has overridden the parent's method by providing its own implementation with the same name.
+
+Let's Visualize Python's Search Process
+class Vehicle:
+    def start(self):
+        print("Vehicle started")
+
+
+class Car(Vehicle):
+    def start(self):
+        print("Car started")
+
+Now:
+c1 = Car()
+c1.start()
+
+Python searches like this:
+Car Object
+    │
+    ▼
+Look inside Car
+    │
+    ▼
+Found start() ✅
+    │
+    ▼
+Execute it
+
+It stops searching because it already found the method.
+
+
+If the child doesn't have the method:
+class Car(Vehicle):
+    pass
+
+then the search becomes:
+Car Object
+    │
+    ▼
+Look inside Car
+    │
+    ▼
+Not Found ❌
+    │
+    ▼
+Go to Parent (Vehicle)
+    │
+    ▼
+Found start() ✅
+    │
+    ▼
+Execute it
+
+This is the method lookup order that Python follows.
+
+
+
+Q4.
+class Vehicle:
+    def start(self):
+        print("Vehicle Started")
+
+
+class Car(Vehicle):
+    def start(self):
+        print("Car Started")
+        super().start()
+
+
+c1 = Car()
+c1.start()
+
+1. What will be the output?
+2. Why did we use super().start() here?
+
+1. Output: 
+Car Started
+Vehicle Started
+
+
+2. 
+There are two different uses of super():
+1. Calling the parent constructor
+super().__init__(name)
+
+Here, super() is used to initialize the parent class's attributes.
+
+Example:
+class Student(Person):
+    def __init__(self, name, marks):
+        super().__init__(name)   # Parent constructor
+
+This is what we studied earlier.
+
+
+2. Calling a parent method
+super().start()
+
+We're simply saying: "After executing the child class's start() method, also execute the parent class's start() method."
+
+Let's See the Flow
+class Vehicle:
+    def start(self):
+        print("Vehicle Started")
+
+
+class Car(Vehicle):
+    def start(self):
+        print("Car Started")
+        super().start()
+
+
+When Python sees: c1.start()
+it internally does something like: Car.start(c1)
+
+Inside Car.start(): print("Car Started")
+
+print: Car Started
+
+Then: super().start()
+is roughly equivalent to: Vehicle.start(c1)
+
+So Python executes: print("Vehicle Started")
+
+Output:
+Car Started
+Vehicle Started
+
+
+Why Use super().start()?
+Suppose the parent method contains some important work.
+
+Example:
+
+class Vehicle:
+    def start(self):
+        print("Checking engine...")
+
+Now you want the child class to do something extra:
+class Car(Vehicle):
+    def start(self):
+        print("Unlocking car...")
+        super().start()
+
+
+Output: 
+Unlocking car...
+Checking engine...
+
+So the child extends the parent's behavior instead of completely replacing it.
+
+
+
+Q5. Why do we use super() in method overriding?
+We use super() to call the parent class's version of the overridden method. This allows the child class to reuse the parent's functionality without adding or modifying its own behavior.
+
+
+Important Distinction
+super().__init__()
+Calls the parent constructor to initialize the inherited attributes.
+
+super().method()
+Calls the parent implementation of a method that has been overridden in the child class.
+
+
+
+Q6. What is an "is-a" Relationship?
+An "is-a" relationship means that the child class is a specialized version of the parent class.
+
+
+Q7. Why is inheritance called an "is-a" relationship?
+Inheritance is called an "is-a" relationship because the child class is a specialized form of the parent class. For example, a Dog is an Animal, a Student is a Person. Therefore, the child class can inherit the common properties and methods of the parent class.
+
+
+
+
+

@@ -1,0 +1,5 @@
+Dictionaries are used to store data in key-value pairs.
+A dictionary is a collection which is ordered, changable and do not allow duplicates.
+
+
+In dictionary, duplicate keys overwrite previous values.

@@ -1,0 +1,60 @@
+What are Generators?
+Generators are functions which can pause and resume their execution.
+When a generator function is called, it returns a generator object, which is an iterator.
+
+
+What is yield?
+yield is a keyword used in a function used to make it a generator, which returns values one by one instead of all at once.
+
+
+what does yield do?
+yield returns a value and pauses the function, saving the state.
+when resumed, it continues from where it stopped.
+
+
+what is the difference between return and yield?
+Feature	            return 	                    yield 
+Output	        returns all at once	        returns one by one
+Execution	    function ends	            function pauses
+Memory	        uses more memory	        memory efficient
+Reusability	    can call again normally     generator gets exhausted
+
+
+
+Why generators are memory efficient?
+Because they do not store all values in memory.
+They generate values only when needed.
+
+
+
+what is next()?
+next() is a built-in Python function used to get the next value from a generator (or iterator).
+
+
+How it works
+It starts or resumes the generator
+Runs until it finds a yield
+Returns that value
+Pauses again
+
+
+Example
+def demo():
+    yield 10
+    yield 20
+
+gen = demo()
+
+print(next(gen))  # 10
+print(next(gen))  # 20
+
+
+Important Point
+
+If there are no values left:
+
+print(next(gen))  # ❌ StopIteration error
+
+
+One-line understanding (remember this)
+next() → “Give me the next value from the generator”

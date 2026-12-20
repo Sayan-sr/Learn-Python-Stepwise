@@ -1,0 +1,150 @@
+What does "activation" mean?
+Creating a virtual environment only creates the folder.
+It does not automatically start using it.
+Activation tells the terminal: "From now on, use the Python and pip that belong to this virtual environment."
+
+Activate on Windows (PowerShell)
+In terminal, run this command
+.\venv\Scripts\Activate.ps1
+
+
+What should happen?
+Before activation, your terminal looks like: PS C:...\(Python Development Environment)\VirtualEnvironmentDemo>
+
+After activation, it should look like: (venv) PS C:...\(Python Development Environment)\VirtualEnvironmentDemo>
+
+The (venv) prefix means the virtual environment is active.
+
+
+
+Why is this important?
+Now when you run: Python or pip install flask
+they will use the venv environment, not the global Python installation.
+
+
+When you typed: .\venv\Scripts\Activate.ps1
+
+did Python start?
+❌ No.
+
+Did it install anything?
+❌ No.
+
+Did it create another virtual environment?
+❌ No.
+
+So what did it do?
+
+
+Before activation
+
+Suppose your computer has this Python installed globally:
+C:\Python313\
+
+When you type:
+python
+
+Windows searches for Python and finds:
+C:\Python313\python.exe
+
+Similarly,
+pip
+points to the global pip.
+
+After activation
+When you activated the environment, PowerShell temporarily changed an environment variable called PATH.
+
+Instead of searching here first: C:\Python313\
+
+it now searches here first:
+VirtualEnvironmentDemo
+│
+└── venv
+     └── Scripts
+          ├── python.exe
+          └── pip.exe
+
+
+So now, when you type: python 
+PowerShell actually runs: venv\Scripts\python.exe
+instead of the global one.
+
+The same happens with: pip 
+It now runs: venv\Scripts\pip.exe
+
+
+This is the whole purpose of activation
+Activation simply tells your terminal:
+
+"From now until I deactivate, whenever I type python or pip, use the ones inside this virtual environment."
+That's all.
+
+It doesn't change Python itself.
+It changes which Python the terminal uses.
+
+
+Why does (venv) appear?
+It tells us: "You're currently working inside the virtual environment."
+Without it, it's easy to forget which environment is active.
+
+
+To check whether the Virtual Environment is active or not simply check by run these three commands...
+1. Get-Command python
+Application     python.exe
+Source
+C:\Users\Sayan\OneDrive\Desktop\Learn Python Stepwise\chapter 16 (Python Development Environment)\VirtualEnvironmentDemo\venv\Scripts\python.exe
+
+This tells us:
+When you type python, PowerShell is using the python.exe inside your virtual environment.
+If the virtual environment were not activated, the source would have pointed to your global Python installation instead.
+
+
+2. python --version
+Output: Python 3.11.9
+This simply confirms which Python version your virtual environment is using.
+
+
+3. python -c "import sys; print(sys.executable)"
+Output:
+C:\Users\Sayan\OneDrive\Desktop\Learn Python Stepwise\
+chapter 16 (Python Development Environment)\
+VirtualEnvironmentDemo\
+venv\
+Scripts\
+python.exe
+
+This is the best proof that the virtual environment is active.
+It tells us exactly which Python executable is running.
+Notice that it ends with: venv\Scripts\python.exe
+That is the Python interpreter inside your virtual environment.
+
+
+
+Q1. How can you verify that your virtual environment is actually active?
+We can run python -c "import sys; print(sys.executable)". If it prints the path to venv\Scripts\python.exe, then we can ensure that the virtual environment is active. 
+
+
+Q2. What does activation mean?
+Activation tells the terminal to use the python interpreter and pip from the virtual environment instead of the global python installation until the environment is deactivated.
+
+
+Q3. Why do we activate a virtual environment?
+We activate a virtual environment so that the project uses its own python interpreter, pip and installed packages instead of the global python installation. This avoids dependency and version conflicts between projects.
+
+
+Q4. After activation, when you type: python
+which python.exe is used and why?
+venv\Scripts\python.exe
+Activation modifies the PATH environment variable, so the terminal finds venv\Scripts\python.exe before the global python.
+
+
+Q5. Does activation create a virtual environment?
+No. It starts using the existing virtual environment. Because the environment was already created earlier with: python -m venv venv.
+
+
+🎯 One Important Correction
+Technically, activation does not only change the packages.
+It changes three things:
+1. ✅ Python interpreter
+2. ✅ pip
+3. ✅ Installed packages

@@ -1,0 +1,87 @@
+Python Inheritance
+
+
+STEP 1 — Definition (Short & Clear)
+
+Inheritance allows us to define a class that inherits all methods and properties from another class.
+
+The Parent class is the class being inherited from, also called  base class
+
+The Child class is the class that inherits from another class, also called derived class.
+
+It promotes code reusability and establishes an “is-a” relationship between classes.
+
+
+STEP 2 — Real-Life Example
+
+
+A Student is a Person.
+A Person has properties like name and age.
+A Student inherits those properties and can also have additional features like marks.
+
+This shows:
+
+“is-a” relationship
+
+
+STEP 3 — Code Example
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display(self):
+        print(f"Name: {self.name}")
+        print(f"Age: {self.age}")
+
+class Student(Person):
+    def __init__(self, name, age, marks):
+        super().__init__(name, age)
+        self.marks = marks
+
+    def show_marks(self):
+        print(f"Marks: {self.marks}")
+
+
+s1 = Student("Sayan", 22, 90)
+
+s1.display()
+s1.show_marks()
+
+
+
+STEP 4 — Explain the Code
+
+
+Here Student inherits from Person.
+So it can use name, age, and display() method.
+Using super(), we call the parent constructor to initialize parent attributes.
+This avoids rewriting common code.
+
+
+step - 1
+The Person class is the parent (or base) class.
+It contains common attributes like name and age, and a method display() to print them.
+
+
+step - 2
+The Student class inherits from Person, so it automatically gets access to name, age, and the display() method.
+
+
+step - 3
+Here, super() is used to call the parent class constructor to initialize the inherited attributes name and age.
+This avoids rewriting the same initialization code in the child class.
+
+
+step - 4
+The Student class also adds its own attribute marks and a method show_marks(), which is specific to Student.
+
+
+step - 5
+When we create the Student object, it initializes both the inherited attributes and its own attribute.
+
+
+step - 6
+The object can access both the parent method display() and its own method show_marks().
+

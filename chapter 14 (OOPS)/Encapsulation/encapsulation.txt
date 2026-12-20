@@ -1,0 +1,87 @@
+Python Encapsulation
+Encapsulation is about protecting data inside a class.
+
+It means keeping data (properties) and methods together in a class, while controlling how the data can be accessed from outside the class.
+
+It helps in data hiding and prevents accidental modification of data.
+
+This prevents accidental changes to your data and hides the internal details of how your class works.
+
+
+
+The core idea of Encapsulation
+
+Encapsulation has two rules:
+
+Data should not be accessed directly
+Data should be accessed/modified through methods
+
+
+
+
+Real-Life Example of Encapsulation (INTERVIEW READY)
+
+What you SAY in interview (MEMORIZE THIS FLOW)
+Step 1: Start with definition
+
+Encapsulation is wrapping data and methods together and restricting direct access to data.  
+
+Step 2: Give real-life example
+
+A bank account is a real-life example of encapsulation.
+The account balance is private and cannot be changed directly.
+Users interact with the balance only through deposit and withdrawal methods, which apply validation.
+
+Step 3: Connect to code (very important)
+
+Similarly in Python, we make data members private and provide getter and setter methods to control access.
+
+🧪 OPTIONAL: Small code reference (only if asked)
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+
+Here __balance is protected from direct access and can only be modified through methods.
+
+🔑 One-Line Power Answer (if short time)
+
+Encapsulation is like a bank account where the balance is hidden and can be accessed only through valid operations.
+
+
+
+step - 1
+This code demonstrates Encapsulation in Python using a BankAccount class.
+The balance is kept private and can only be modified using methods.
+
+step - 2
+Here we define a class called BankAccount.
+
+step - 3
+The constructor initializes the account balance when an object is created.
+The variable __balance is private because of double underscore, which prevents direct access from outside the class.
+
+step - 4
+The deposit method adds money to the account.
+It first checks if the amount is negative. If yes, it stops the transaction.
+Otherwise, it safely updates the balance.
+
+step - 5
+Since the balance is private, we use a getter method to access it safely.
+
+step - 6
+Here we create an object with an initial balance of 1000.
+
+step - 7
+We try to deposit a negative amount.
+The validation prevents updating the balance and prints an error message.
+
+step - 8
+Since the deposit failed, the balance remains 1000.

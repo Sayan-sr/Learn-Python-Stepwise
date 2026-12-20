@@ -1,0 +1,31 @@
+Q1. What is a method ?
+A method is a function defined inside a class. It is used to perform operations on the object's data and usually accesses the objet's attributes through self.
+
+Example: 
+class Student:
+    def __init__(self, name):
+        self.name = name
+        
+    def greet(self):
+        print(f"Hello, {self.name}")
+
+Here: def greet(self): is a method
+
+It works on object data: self.name
+
+
+Q2. What is the difference between a function and a method ?
+Function                                            Method
+Defined outside a class	                    Defined inside a class
+Called directly	                            Called through an object
+Doesn't automatically receive self	        Receives self as first parameter
+
+
+
+Q3. What is self ?
+self is a reference to the current object. When we call a method using an object, Python automatically passes that object as the first argument to the method.
+self allows an object to access its own attributes and methods. Without self Python would not know which object's data to access.
+
+Example:
+s1.greet()
+is internally similar to : Student.greet(s1)

@@ -1,0 +1,33 @@
+The while Loop
+
+With the while loop we can execute a set of statements as long as the condition is True.
+
+Real Life Meaning
+
+"While this is true → keep working."
+
+Example:
+
+While battery > 0 → mobile ON
+While player alive → game continues
+
+
+
+Most Important rule of while loop
+You must change/update the variable of the loop
+Otherwise → infinite loop (runs forever).
+
+
+
+
+Core Concept of While Loop
+
+It needs 3 things:
+
+Start value
+
+Condition
+
+Update
+
+Without update → crash brain 

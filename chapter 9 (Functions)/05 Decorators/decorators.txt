@@ -1,0 +1,71 @@
+1. What is a decorator?
+
+A decorator is a function that modifies or extends the behavior of another function without changing its original code.
+
+ It is commonly used for:
+
+logging
+authentication
+validation
+timing
+
+
+2. How does it work internally?
+
+Internally, a decorator takes a function as input, wraps it inside another function (wrapper), and returns that wrapper function.
+
+ Example flow:
+
+@decorator
+def greet():
+    pass
+
+ Internally becomes:
+
+greet = decorator(greet)
+
+
+3. What is wrapper?
+
+wrapper is the inner function inside a decorator that adds extra behavior and calls the original function.
+
+ It:
+
+runs before and after the original function
+controls execution
+can modify input/output
+
+
+
+4. Why use *args, **kwargs?
+
+We use *args and **kwargs so that the decorator can handle functions with any number and type of arguments.
+
+ Without it:
+decorator works only for fixed arguments 
+
+ With it:
+works for all functions 
+
+
+
+5. What is functools.wraps?
+
+functools.wraps is used to preserve the original function’s metadata (like name and docstring) when it is wrapped by a decorator.
+
+ Without it:
+
+function name → wrapper 
+
+ With it:
+
+function name → original function 
+
+
+
+6. Difference between decorator and normal function?
+Feature	            Normal Function	            Decorator
+Purpose	            Performs task	        Modifies another function
+Input	            Data	                    Function
+Output	            Value	                Function (wrapper)
+Usage	            Direct call	            Used with @ syntax

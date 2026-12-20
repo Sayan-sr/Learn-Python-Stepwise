@@ -1,0 +1,23 @@
+Q1. What is Method Overloading?
+Method overloading means creating multiple methods with the same name but different parameter lists in the same class. 
+
+
+Q2. Does Python support method overloading?
+Python does not support true method overloading because if multiple methods have the same name, the last definition overrides the previous ones. However, we can achieve similar behavior using default arguments or variable-length arguments(*args).
+
+
+Q3. Why doesn't Python support true method overloading?
+Python stores methods in the class namespace by their names. If multiple methods have the same name, the latest definition replaces the previous one. Therefore, only one method with that name exists in the class. 
+
+
+Q4. What is *args?
+*args allows a function or method to accept any number of positional arguments.
+*args collects all positional arguments into a tuple.
+
+
+Q5. Which is more flexible: default arguments or *args?
+*args is more flexible because it allows a function or method to accept any number of positional arguments. whereas default arguments support a fixed number of parameters.
+
+
+Q6. How do we achieve method overloading in Python?
+Python does not support true method overloading because multiple methods with the same name cannot exist in a class, the last definition overrides the previous ones. However, we can simulate method overloading using default arguments or variable-length arguments(*args), allowing the same method to handle different numbers of arguments.

@@ -1,0 +1,58 @@
+Q1. What is the difference between protected and private members in Python?
+A protected member uses a single underscore (_) and is intended for internal use by the class and its subclasses, but it can still be accessed from outside by convention. A private member uses a double underscore (__), which triggers name mangling to reduce accidental access and naming conflicts. Python does not provide true private members.
+
+
+Q2. 
+class Student:
+    def __init__(self):
+        self.__marks = 90
+
+s1 = Student()
+
+print(s1.__marks)
+
+Will it:
+Print 90
+Give an error
+Print some other value
+
+
+When Python sees:
+self.__marks = 90
+
+it internally changes it to:
+self._Student__marks = 90
+because of name mangling.
+
+So the object actually stores:
+s1
+ └── _Student__marks = 90
+
+Now when we write:
+print(s1.__marks)
+
+Python tries to find:
+s1.__marks
+
+But that attribute doesn't exist anymore because it was renamed internally.
+So we'll get an error like:
+AttributeError: 'Student' object has no attribute '__marks'
+
+
+Why can't we access __marks directly?
+Because Python performs name mangling on attributes with double underscores. __marks is internally renamed to _Student__marks, so accessing __marks directly results in an AttributeError.
+
+
+
+Q3. Why do we use getters and setters?
+Getters and setters provide controlled access to private data. They allow us to validate data before modifying it and prevent invalid or unauthorized changes to an object's state.
+
+
+Q4. Why not make every variable public?
+Because public variables can be modified directly from outside the class, which may lead to invalid or inconsistent object states. Encapsulation allows us to protect the data and apply validation before updating it.
+
+
+Q5. What is protected property and private property in Python?
+A protected property is an attribute whose name starts with a single underscore(_). It is intended to be used only within the class and its subclasses, but Python doesn't enforce this restriction - it is a convention.
+
+A private property is an attribute whose name starts with a double underscore(__). Python performs name mangling on it, making it harder to access directly from outside the class.

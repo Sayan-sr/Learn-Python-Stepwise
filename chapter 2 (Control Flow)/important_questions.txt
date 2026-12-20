@@ -1,0 +1,5 @@
+Q1. What is a Conditional Statement?
+A Conditional Statement allows a program to execute different blocks of code based on whether a given condition is True or False.
+
+
+

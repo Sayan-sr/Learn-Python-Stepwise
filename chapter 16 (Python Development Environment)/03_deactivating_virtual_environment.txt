@@ -1,0 +1,148 @@
+Suppose you have activated your virtual environment:
+.\venv\Scripts\Activate.ps1
+
+Your terminal becomes:
+(venv) PS C:\Projects\VirtualEnvironmentDemo>
+
+Now, every time you type: python or pip
+
+the terminal uses the ones inside:
+venv/
+└── Scripts/
+    ├── python.exe
+    └── pip.exe
+
+
+But what if you're done working on this project?
+Suppose you've finished coding for today.
+
+Now you want to:
+work on another project
+or simply return to your normal/global Python.
+
+Then you deactivate the virtual environment.
+
+The command is simply:
+deactivate
+
+
+What happens after deactivation?
+Suppose before:
+(venv) PS C:\Projects\VirtualEnvironmentDemo>
+
+After typing: deactivate
+
+It becomes:
+PS C:\Projects\VirtualEnvironmentDemo>
+
+
+Notice something?
+The
+(venv)
+has disappeared.
+
+That means:
+✅ You're no longer inside the virtual environment.
+
+
+What actually changes?
+Before deactivation:
+python
+      ↓
+venv\Scripts\python.exe
+
+After deactivation:
+python
+      ↓
+Global Python Installation
+
+Exactly the opposite of activation.
+
+
+
+Think of it like this
+When you activated the environment:
+
+Global Python ❌
+Virtual Environment ✅
+
+After deactivation:
+Global Python ✅
+Virtual Environment ❌
+
+
+
+Deactivation does NOT delete your virtual environment.
+Many beginners think:
+"If I deactivate, will my venv folder disappear?"
+❌ No.
+
+The folder stays exactly where it is.
+Example:
+
+VirtualEnvironmentDemo/
+
+    venv/
+        Scripts/
+        Lib/
+        Include/
+
+Everything remains.
+You're simply stopping its use.
+Tomorrow you can activate it again.
+
+
+Real-life Analogy
+
+Imagine you have two pairs of shoes.
+
+👟 Sports shoes → for the gym
+👞 Formal shoes → for the office
+
+When you wear your sports shoes:
+You're using them.
+
+When you remove them:
+The shoes are still there.
+You didn't throw them away.
+
+The same thing happens with a virtual environment.
+
+Activate → Wear the project's shoes.
+Deactivate → Remove the project's shoes.
+Activate again later → Wear them again.
+
+
+
+Quick Summary
+| Activation                           | Deactivation                        |
+| ------------------------------------ | ----------------------------------- |
+| `.\venv\Scripts\Activate.ps1`        | `deactivate`                        |
+| Starts using the virtual environment | Stops using the virtual environment |
+| `(venv)` appears                     | `(venv)` disappears                 |
+| Uses `venv\Scripts\python.exe`       | Uses global Python                  |
+| Doesn't create a new environment     | Doesn't delete the environment      |
+
+
+
+Q1. What is the purpose of the deactivate command?
+The deactivate command stops using the current virtual environment and switches the terminal back to the global Python environment.
+
+
+Q2. Does deactivate delete the virtual environment?
+No. It only stops using the virtual environment. The venv folder and the installed packages remain unchanged.
+
+
+Q3. How can you tell if a virtual environment is active?
+The terminal prompt displays the environment name, such as (venv), before the prompt.
+
+
+Q4. How can you verify which Python interpreter is currently being used?
+If we run: 
+python -c "import sys; print(sys.executable)"
+
+If it points to:
+venv\Scripts\python.exe
+
+then the virtual environment is active.
+If it points to your global Python installation, then it is not active.

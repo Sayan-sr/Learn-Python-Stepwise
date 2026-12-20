@@ -1,0 +1,4 @@
+Rows = outer loop
+Columns = inner loop
+
+This is the secret formula of every pattern problem.

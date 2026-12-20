@@ -1,0 +1,17 @@
+A function is a reusable block of code that performs a specific, related action. Functions provide modularity, abstraction and allows us to avoid code repetition.
+
+
+Parameters vs Arguments
+Parameters: A Parameter is a variable listed inside the parenthesis in the function definition.
+
+Arguments: An argument is the actual value that is sent to the function whenever it is called.
+
+
+# Final Structure of Python arguments.
+def func(a, b, /, c, d, *args, e, f, **kwargs)
+Part	    Meaning
+a, b	    positional-only
+c, d	    normal
+*args	    extra positional
+e, f	    keyword-only   # Any parameter written after *args automatically becomes keyword only.
+**kwargs	extra keyword

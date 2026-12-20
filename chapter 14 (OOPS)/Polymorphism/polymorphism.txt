@@ -1,0 +1,142 @@
+Polymorphism
+
+
+Step 1 — Definition
+
+Polymorphism means “many forms”. In object-oriented programming, it allows the same method name to behave differently depending on the object that calls it.
+
+🥈 Step 2 — Types in Python
+
+In Python, polymorphism is mainly achieved in two ways:
+
+Method overriding through inheritance (runtime polymorphism)
+
+Duck typing
+
+(Just mentioning duck typing shows deeper understanding.)
+
+🥉 Step 3 — Explain Using Method Overriding
+
+Say:
+
+One common way to achieve polymorphism in Python is through method overriding, where a child class provides its own implementation of a method already defined in the parent class.
+
+🏅 Step 4 — Code Example
+class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+
+class Cat(Animal):
+    def sound(self):
+        print("Cat meows")
+
+
+animals = [Animal(), Dog(), Cat()]
+
+for animal in animals:
+    animal.sound()
+
+🏆 Step 5 — Explanation of Code
+
+Say:
+
+Here, the method sound() is defined in the parent class Animal.
+The child classes Dog and Cat override this method with their own implementations.
+When we call sound() on different objects, the behavior changes based on the object type.
+This is runtime polymorphism because the method that gets executed is determined at runtime.
+
+
+Optional 
+
+Python is dynamically typed, so polymorphism also works through duck typing, where objects with the same method name can be used interchangeably without inheritance.
+
+
+Python does not support true method overloading based on different parameter lists.
+If we define multiple methods with the same name, the last one overrides the previous ones.
+
+In Python, we achieve method overloading using default arguments or variable-length arguments (*args).
+
+class Calculator:
+    def add(self, a, b=0, c=0):
+        return a + b + c
+
+obj = Calculator()
+print(obj.add(5))        # 5
+print(obj.add(5, 10))    # 15
+print(obj.add(5, 10, 20))# 35
+
+
+Here, the same method behaves differently depending on how many arguments are passed. This simulates method overloading in Python.
+
+
+
+For Polymorphism we can also use this example
+
+Example: Payment System
+
+Imagine an online shopping website.
+
+You can pay using:
+
+Credit Card
+UPI
+Net Banking
+
+All of them use the same action: "pay()"
+But internally, each works differently.
+
+That is polymorphism.
+
+class CreditCard():
+    def pay(self):
+        print("Payment done using Credit Card")
+        
+class UPI(CreditCard):
+    def pay(self):
+        print("Payment done using UPI")
+        
+        
+class NetBanking(CreditCard):
+    def pay(self):
+        print("Payment done using NetBanking")
+        
+c1 = CreditCard()
+u1 = UPI()
+n1 = NetBanking()
+
+c1.pay()
+u1.pay()
+n1.pay()
+
+
+
+
+c1 = CreditCard()
+u1 = UPI()
+n1 = NetBanking()
+
+Here, I am creating objects (instances) of each class.
+c1 is an object of CreditCard,
+u1 is an object of UPI,
+n1 is an object of NetBanking.
+
+
+
+
+c1.pay()
+u1.pay()
+n1.pay()
+
+Here, I am calling the pay() method on each object.
+
+Then explain behavior:
+
+c1.pay() calls the pay() method from CreditCard
+u1.pay() calls the overridden pay() method from UPI
+n1.pay() calls the overridden pay() method from NetBanking

@@ -1,0 +1,116 @@
+Q1. 
+class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+        
+        
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+        
+        
+class Cat(Animal):
+    def sound(self):
+        print("Cat meows")
+        
+animals = [Animal(), Dog(), Cat()]
+
+for animal in animals:
+    animal.sound()
+
+
+1. What will be the output?
+2. Why does the same sound() method print different messages?
+3. What OOP concept is demonstrated here?
+
+
+1. Output
+Dog barks
+Cat meows
+Animal makes a sound
+
+
+2. The same sound() method behaves differently because each class provides its own implementation of the method. When animal.sound() called, Python decides at runtime, which version of sound() to execute based on the actual type of the object(Dog, Cat, or Animal).
+
+
+3. There are actually two correct answers, depending on what the interviewer is asking.
+
+If the interviewer asks:
+Which feature is used to create this code?
+
+Answer: Method Overriding
+because each child class overrides the parent's method.
+
+
+If the interviewer asks:
+Which OOP principle is demonstrated when the loop calls animal.sound()?
+Answer: Runtime Polymorphism
+
+because: 
+for animal in animals:
+    animal.sound()
+
+calls the same method, sound()
+but different implementations execute depending on the object.
+
+
+Relationship Between the Two
+Method Overriding
+        │
+        ▼
+Creates Runtime Polymorphism
+
+Method overriding is the mechanism.
+Runtime polymorphism is the result.
+
+
+
+Q2. How is runtime polymorphism achieved in Python?
+In Python, runtime polymorphism is achieved through method overriding, where a child class provides its own implementation of a method already defined inside the parent class. When the method is called on different objects, Python decides at runtime which implementation to execute.
+
+
+
+Q3. "Write a Python program demonstrating runtime polymorphism."
+if this question is asked write this
+
+class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+
+class Cat(Animal):
+    def sound(self):
+        print("Cat meows")
+
+
+animals = [Animal(), Dog(), Cat()]
+
+for animal in animals:
+    animal.sound()
+
+
+and if this question is asked
+then write this
+
+class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+
+d1 = Dog()
+d1.sound()
+
+
+Rule to Remember
+Method Overriding question → A simple Dog and Animal example is enough.
+Polymorphism / Runtime Polymorphism question → Use the list + loop example (animals = [Animal(), Dog(), Cat()]) because it demonstrates the true power of polymorphism.

@@ -1,0 +1,120 @@
+Abstraction means hiding internal implementation details and showing only the essential features to the user.
+
+It focuses on what an object does, not how it does it.
+
+Easy Example: ATM Machine
+💳 Real Life Concept
+
+When you use an ATM:
+
+we enter PIN
+we withdraw money
+we check balance
+
+But we don’t know:
+
+How bank server verifies PIN
+How transaction is processed
+How database is updated
+
+👉 we only see essential features, not internal logic.
+
+That is Abstraction.
+
+
+In Python, abstraction is implemented using:
+
+Abstract classes
+Abstract methods
+
+Python provides this through the abc module.
+
+
+from abc import ABC, abstractmethod
+
+class ATM(ABC):
+
+    @abstractmethod
+    def withdraw(self, amount):
+        pass
+
+
+class BankATM(ATM):
+
+    def withdraw(self, amount):
+        print(f"{amount} withdrawn successfully")
+
+
+atm = BankATM()
+atm.withdraw(500)
+
+
+Here, ATM is an abstract class.
+It defines an abstract method withdraw(), but it does not provide implementation.
+The child class BankATM implements the withdraw() method.
+This ensures that every ATM must have a withdraw functionality.
+
+
+
+
+
+from abc import ABC, abstractmethod
+
+
+Here I am importing ABC and abstractmethod from the abc module.
+ABC stands for Abstract Base Class.
+It allows us to create abstract classes in Python.
+
+
+class ATM(ABC):
+
+
+Here, ATM is an abstract class because it inherits from ABC.
+Abstract class means we cannot create an object of this class directly.
+It only defines a blueprint for child classes.
+
+
+
+@abstractmethod
+def withdraw(self, amount):
+    pass
+
+
+
+This is an abstract method.
+It does not contain implementation.
+It only declares that every child class must implement this method.
+If the child class does not implement it, Python will throw an error.
+
+if interviewer asks why pass:
+
+We use pass because abstract methods only define structure, not logic
+
+
+
+class BankATM(ATM):
+
+
+BankATM is a concrete class that inherits from ATM.
+Since ATM has an abstract method withdraw(),
+this class must implement that method.
+
+
+
+
+def withdraw(self, amount):
+    print(f"{amount} withdrawn successfully")
+
+
+Here I am providing the actual implementation of the withdraw method.
+This is the real logic that was hidden in the abstract class.
+
+
+
+atm = BankATM()
+atm.withdraw(500)
+
+
+Here I am creating an object of the child class BankATM.
+We cannot create object of ATM directly because it is abstract.
+Then I call the withdraw method, and it prints the success message.

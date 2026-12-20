@@ -1,0 +1,11 @@
+Q1. Why Do We Use Inheritance?
+We use inheritance to reuse existing code, reduce duplication and create an "is-a" relationship between classes.
+
+
+
+Q2. Why do we use super()?
+We use super() to call the parent class constructor or methods. When a child class defines its own constructor, it overrides the parent's class constructor. Therefore, we use super() to initialize the inherited attributes defined inside the parent class and avoid rewriting the same code.
+
+
+
+Q3. 

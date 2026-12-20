@@ -1,0 +1,37 @@
+1. How __init__ stores object data?
+
+__init__ is a constructor that runs automatically when an object is created.
+It stores data inside the object using self, so each object gets its own copy of data.
+
+
+
+2. How methods use object data via self?
+
+Methods use self to access or modify the data that belongs to the object.
+self refers to the object that is calling the method.
+
+
+
+3. How methods return values?
+
+A method can return a value using the return statement.
+The returned value can be stored in a variable or used later in the program.
+
+
+
+4. How one class works for many objects?
+
+A class is a blueprint. Multiple objects can be created from the same class, and each object has its own separate data but uses the same methods.
+
+
+
+5. Difference between object data and parameters
+
+Object data is stored inside the object using self, while parameters are temporary values passed to a method.
+Object data stays with the object, but parameters exist only during method execution.
+
+
+
+6. Control flow with return
+
+The return statement immediately stops the execution of a method and sends a value back to the caller or exits the method.

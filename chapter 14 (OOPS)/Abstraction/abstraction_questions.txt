@@ -1,0 +1,97 @@
+Q1. What is an Abstract Class?
+An abstract class is a blueprint. It defines what child classes must implement.
+We cannot create an object of an abstract class.
+
+Example:
+atm = ATM()
+❌ Error
+
+Why?
+Because ATM is incomplete.
+It only describes what an ATM should have.
+
+
+Q2. What is @abstractmethod?
+@abstractmethod is used to declare an abstract method in an abstract class. It provides no implementation and forces every child classes to implement that method.
+
+Example:
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+Here:
+@abstractmethod
+    def sound(self):
+        pass
+
+does not contain any logic.
+It only says: Every animal must have a sound() method.
+
+
+Real-Life Analogy
+
+Imagine a company creates a rule:
+Every employee must wear an ID card.
+
+The company doesn't say:
+What color it should be
+What design it should have
+
+It only says:
+You must have one.
+
+Similarly,
+@abstractmethod
+def sound(self):
+    pass
+
+doesn't say how to make the sound.
+
+It only says:
+Every child class must implement sound().
+
+
+
+Q3. Why must the child class implement the abstract method?
+The child class must implement the abstract method because the abstract class defines only the method's structure, not it's implementation. If the child class does not implement it, it also remain abstract, and Python does not allow creating its object.
+
+Example:
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+class Dog(Animal):
+    pass
+
+Now:
+d = Dog()
+
+Python gives:
+TypeError:
+Can't instantiate abstract class Dog with abstract method sound
+
+Why?
+Because Dog is still incomplete.
+It inherited the blueprint but never filled in the missing logic.
+
+
+Q4. Why do we use pass inside the abstract method?
+Python expects an indented block after a function definition, so we use pass as a placeholder.
+
+
+Q5. Difference between Encapsulation and Abstraction
+| Encapsulation                                   | Abstraction                                |
+| ----------------------------------------------- | ------------------------------------------ |
+| Hides data                                      | Hides implementation                       |
+| Focuses on data protection                      | Focuses on simplicity                      |
+| Controls access to data                         | Shows only essential features              |
+| Uses private (`__`) and protected (`_`) members | Uses abstract classes and abstract methods |
